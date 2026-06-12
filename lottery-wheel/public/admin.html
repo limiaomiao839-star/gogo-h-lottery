@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoGo-H 抽奖后台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-shell">
+      <section id="loginPanel" class="admin-login">
+        <h1>抽奖后台</h1>
+        <p>请输入后台密码进入管理页。</p>
+        <input id="passwordInput" type="password" placeholder="默认密码 admin123" />
+        <button id="loginButton" class="primary-button" type="button">登录后台</button>
+        <p id="loginMessage" class="form-message"></p>
+      </section>
+
+      <section id="adminPanel" class="admin-panel" hidden>
+        <header class="admin-header">
+          <div>
+            <p class="brand">GoGo-H / 程天科技</p>
+            <h1>抽奖活动管理</h1>
+          </div>
+          <a id="exportLink" class="secondary-button" href="/api/admin/export">导出CSV</a>
+        </header>
+
+        <div class="stats-grid" id="statsMount"></div>
+
+        <div class="admin-card">
+          <div class="section-head">
+            <h2>活动开关与开奖模式</h2>
+            <button id="saveSettingsButton" type="button">保存设置</button>
+          </div>
+          <div class="settings-grid">
+            <label class="setting-item">
+              <span>活动状态</span>
+              <select id="activityEnabledSelect">
+                <option value="true">开启活动</option>
+                <option value="false">关闭活动</option>
+              </select>
+            </label>
+            <label class="setting-item">
+              <span>抽奖模式</span>
+              <select id="drawModeSelect">
+                <option value="auto">自动概率开奖</option>
+                <option value="designated">后台指定开奖</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="section-head">
+            <h2>参与用户</h2>
+            <div class="search-row">
+              <input id="searchInput" placeholder="搜索手机号或姓名" />
+              <button id="searchButton" type="button">搜索</button>
+            </div>
+          </div>
+          <div id="participantsMount" class="table-wrap"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="section-head">
+            <h2>指定开奖名单</h2>
+            <button id="refreshDesignatedButton" type="button">刷新名单</button>
+          </div>
+          <p class="admin-note">当开奖模式为“后台指定开奖”时，用户手机号必须在这里配置指定奖品。</p>
+          <div class="designated-form">
+            <input id="designatedPhoneInput" placeholder="手机号" />
+            <select id="designatedPrizeSelect"></select>
+            <input id="designatedNoteInput" placeholder="备注，可不填" />
+            <button id="saveDesignatedButton" type="button">保存指定</button>
+          </div>
+          <div id="designatedMount" class="table-wrap"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="section-head">
+            <h2>奖品库存与概率</h2>
+            <button id="refreshPrizesButton" type="button">刷新奖品</button>
+          </div>
+          <p class="admin-note">概率不需要加起来等于100，系统会在启用且有库存的奖品中自动归一化。</p>
+          <div id="prizesMount" class="table-wrap"></div>
+        </div>
+
+        <div class="admin-card danger-card">
+          <div class="section-head">
+            <h2>上线前重置</h2>
+          </div>
+          <p class="admin-note">用于清空测试环境。正式活动开始后请谨慎操作。</p>
+          <div class="reset-row">
+            <button data-reset-type="participants" type="button">删除测试数据/重置中奖记录</button>
+            <button data-reset-type="prizes" type="button">恢复奖品库存</button>
+            <button data-reset-type="designated" type="button">清空指定开奖名单</button>
+            <button data-reset-type="all" type="button">全部重置</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

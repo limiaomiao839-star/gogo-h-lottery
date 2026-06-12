@@ -1,0 +1,14 @@
+{
+  "name": "gogo-h-lottery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GoGo-H / 程天科技线上H5抽奖系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check api/index.js && node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

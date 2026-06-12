@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GoGo-H 618 专属抽奖</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="brand">GoGo-H / 程天科技</p>
+        <h1>618 专属盲盒礼</h1>
+        <p class="lead">填写信息即可参与，奖品结果实时保存。</p>
+        <button id="ruleButton" class="link-button" type="button">查看活动规则</button>
+
+        <div class="blind-box" aria-hidden="true">
+          <div class="box-lid"></div>
+          <div class="box-body">
+            <span class="box-light"></span>
+            <span class="box-core">GO</span>
+          </div>
+        </div>
+
+        <form id="joinForm" class="form-card">
+          <label>
+            <span>姓名</span>
+            <input id="nameInput" name="name" autocomplete="name" placeholder="请输入姓名" required />
+          </label>
+          <label>
+            <span>手机号</span>
+            <input
+              id="phoneInput"
+              name="phone"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="11"
+              placeholder="用于参与校验，仅可抽奖一次"
+              required
+            />
+          </label>
+          <label>
+            <span>收货地址</span>
+            <textarea id="addressInput" name="address" rows="3" placeholder="请输入完整收货地址" required></textarea>
+          </label>
+          <button id="submitButton" class="primary-button" type="submit">立即参与抽奖</button>
+          <p id="formMessage" class="form-message">每个手机号仅限参与一次。</p>
+        </form>
+
+        <div id="closedCard" class="result-card" hidden>
+          <p class="result-kicker">活动状态</p>
+          <h2>活动已结束</h2>
+          <p>感谢关注 GoGo-H / 程天科技，后续权益请以店铺公告为准。</p>
+        </div>
+
+        <div id="resultCard" class="result-card" hidden>
+          <p id="resultKicker" class="result-kicker">恭喜获得</p>
+          <h2 id="resultPrize">奖品名称</h2>
+          <p id="resultDesc">中奖结果已保存，请等待客服核销发放。</p>
+          <button id="againButton" class="secondary-button" type="button">返回活动页</button>
+        </div>
+
+        <div class="rules-card">
+          <h2>活动说明</h2>
+          <p>每个手机号仅限参与一次，刷新页面不会重复中奖。</p>
+          <p>库存为0的奖品自动停止发放；抽中“再来一次”最多追加抽取一次。</p>
+          <p>奖品发放以活动记录和客服核销为准。</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="ruleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ruleTitle" hidden>
+      <div class="modal-card">
+        <h2 id="ruleTitle">活动规则</h2>
+        <p>每个手机号仅限参与一次。</p>
+        <p>奖品数量有限，库存为0自动停止发放。</p>
+        <p>最终解释权归活动方所有。</p>
+        <p>实物奖品将通过登记地址发放。</p>
+        <button id="closeRuleButton" class="primary-button" type="button">我知道了</button>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
